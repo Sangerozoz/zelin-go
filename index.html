@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zelin GO</title>
+    <meta
+      name="description"
+      content="Zelin GO - a clean editorial-style navigation page for daily tools, workspaces, and inspiration."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CURATED ACCESS</p>
+          <h1>Zelin GO</h1>
+          <p class="hero-text">
+            一个偏画廊感的导航页。把每天最常用的入口、工作台和灵感站点收在一起，少一点噪音，多一点秩序。
+          </p>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-top">
+            <span>Quick Find</span>
+            <span id="link-count">0 links</span>
+          </div>
+          <label class="search-box" for="search-input">
+            <span>⌕</span>
+            <input id="search-input" type="text" placeholder="搜索名称 / 分类 / 描述" />
+          </label>
+          <p class="panel-hint">先做成一个干净的基础版，后面你只需要改 `app.js` 里的链接数据。</p>
+        </div>
+      </header>
+
+      <main>
+        <section class="featured-grid" aria-label="Featured links">
+          <article class="feature-card feature-card--large">
+            <p class="feature-kicker">Daily Start</p>
+            <h2>用最少的点击，进到今天真正要用的地方。</h2>
+          </article>
+          <article class="feature-card">
+            <p class="feature-kicker">Editorial</p>
+            <h3>参考了 Gallereee 的留白、块面和轻杂志感。</h3>
+          </article>
+          <article class="feature-card">
+            <p class="feature-kicker">Flexible</p>
+            <h3>支持分类、搜索、快速打开，后续加链接很轻松。</h3>
+          </article>
+        </section>
+
+        <section class="section-heading">
+          <p>Sections</p>
+          <h2>Navigation</h2>
+        </section>
+
+        <section id="category-tabs" class="category-tabs" aria-label="Category tabs"></section>
+        <section id="links-grid" class="links-grid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <template id="link-card-template">
+      <a class="link-card" target="_blank" rel="noreferrer">
+        <div class="link-card__meta">
+          <span class="link-card__tag"></span>
+          <span class="link-card__arrow">↗</span>
+        </div>
+        <h3 class="link-card__title"></h3>
+        <p class="link-card__desc"></p>
+        <span class="link-card__url"></span>
+      </a>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
